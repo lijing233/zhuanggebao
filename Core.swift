@@ -162,12 +162,34 @@ struct APK: Identifiable, Equatable {
     inode = num.uint64Value
   }
   var unchanged: Bool { APK(URL(fileURLWithPath: id.path)) == self }
-  static func recent(_ dir: URL, _ limit: Int) throws -> [APK] {
-    try FileManager.default.contentsOfDirectory(
-      at: dir, includingPropertiesForKeys: nil, options: .skipsHiddenFiles
-    )
-    .compactMap(APK.init).sorted {
-      $0.date == $1.date ? $0.modified > $1.modified : $0.date > $1.date
-    }.prefix(limit).map { $0 }
+  static func recent(_ dir: URL, _ limit: Int, recursive: Bool = true) throws -> [APK] {
+    var options: FileManager.DirectoryEnumerationOptions = [
+      .skipsHiddenFiles, .skipsPackageDescendants,
+    ]
+    if !recursive { options.insert(.skipsSubdirectoryDescendants) }
+    var rootError: Error?
+    guard
+      let entries = FileManager.default.enumerator(
+        at: dir, includingPropertiesForKeys: [], options: options,
+        errorHandler: { url, error in
+          if url.standardizedFileURL.path == dir.standardizedFileURL.path {
+            rootError = error
+            return false
+          }
+          return true
+        })
+    else { throw CocoaError(.fileReadUnknown) }
+    var items = [APK]()
+    for case let url as URL in entries {
+      if Task.isCancelled { throw CancellationError() }
+      if let item = APK(url) { items.append(item) }
+    }
+    if let rootError { throw rootError }
+    return Array(
+      items.sorted {
+        if $0.date != $1.date { return $0.date > $1.date }
+        if $0.modified != $1.modified { return $0.modified > $1.modified }
+        return $0.id.path < $1.id.path
+      }.prefix(max(0, limit)))
   }
 }

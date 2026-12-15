@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 
 struct Panel: View {
   @ObservedObject var m: Model
+  @AppStorage("recursive") var recursive = true
   @AppStorage("count") var count = 5
   @AppStorage("folder") var folder = ""
   @AppStorage("launch") var launch = true
@@ -138,6 +139,7 @@ struct Panel: View {
     }
     HStack {
       Text("最近下载").font(.headline)
+      if m.searching { ProgressView().controlSize(.small) }
       Spacer()
       Button {
         NSWorkspace.shared.open(m.directory)
@@ -153,7 +155,7 @@ struct Panel: View {
       }.buttonStyle(.plain).help("刷新")
     }
     if m.files.isEmpty {
-      Text(m.fileError.isEmpty ? "此文件夹中没有 APK，可在设置中更改目录。" : m.fileError)
+      Text(m.searching ? "正在查找 APK…" : m.fileError.isEmpty ? "此文件夹中没有 APK，可在设置中更改目录。" : m.fileError)
         .font(.callout).foregroundStyle(.secondary).frame(maxWidth: .infinity, minHeight: 55)
     } else {
       ScrollView {
@@ -206,6 +208,9 @@ struct Panel: View {
       Button("更改…") { m.choose(folder: true) }
     }
     Divider()
+    Toggle("包含子文件夹", isOn: $recursive).toggleStyle(.switch).controlSize(.small).onChange(
+      of: recursive
+    ) { m.refresh() }
     Button(m.associated ? "已启用双击安装" : "设为 .apk 默认打开方式…") { m.associate() }.disabled(m.associated)
     Text("启用后，双击 APK 将直接安装到已授权的单台设备。要更换打开方式，在 Finder 中选中 APK，按 ⌘I，在“打开方式”中选择应用并点“全部更改”。").font(
       .caption
@@ -285,7 +290,7 @@ final class Delegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
   @objc func toggle() { if pop.isShown { pop.performClose(nil) } else { show() } }
   func show() {
     m.login = SMAppService.mainApp.status == .enabled
-    m.refresh()
+    m.panelVisibility(true)
     guard !pop.isShown, let button = item.button else { return }
     NSApp.activate(ignoringOtherApps: true)
     pop.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
@@ -298,7 +303,7 @@ final class Delegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     }
     timer?.invalidate()
     timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
-      self?.m.refresh()
+      self?.m.scan()
     }
   }
   func popoverDidClose(_ notification: Notification) {
@@ -307,6 +312,7 @@ final class Delegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
       outsideClick = nil
     }
     timer?.invalidate()
+    m.panelVisibility(false)
     timer = nil
   }
   func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {

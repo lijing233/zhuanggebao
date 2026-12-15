@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")"
 export MACOSX_DEPLOYMENT_TARGET=14.0
 mkdir -p build/cache
-folder=$(mktemp -d "$PWD/build/artifact.XXXXXX")
+folder=$(mktemp -d "$PWD/build/.artifact.XXXXXX")
 app="$folder/装个包.app"
 helper="$folder/APK 双击安装.app"
 compile(){
@@ -24,8 +24,8 @@ bundle(){
 <key>CFBundleIdentifier</key><string>local.shareit.APKQuick$2</string>
 <key>CFBundleName</key><string>$(basename "$1" .app)</string>
 <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
-<key>CFBundleVersion</key><string>4</string>
-<key>CFBundleShortVersionString</key><string>1.3</string>
+<key>CFBundleVersion</key><string>5</string>
+<key>CFBundleShortVersionString</key><string>1.4</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSUIElement</key><true/>

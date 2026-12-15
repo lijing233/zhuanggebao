@@ -1,4 +1,5 @@
 import AppKit
+import CoreServices
 import ServiceManagement
 import UniformTypeIdentifiers
 import UserNotifications
@@ -53,26 +54,83 @@ final class Model: ObservableObject {
     }
   }
   var explicitSelection = false
-  var revision = 0
+  private var events: FSEventStreamRef?
+  private var watched: URL?
+  private var search: Task<Void, Never>?
+  private var dirty = true
+  private var visible = false
+  @Published var searching = false
+
+  func panelVisibility(_ open: Bool) {
+    visible = open
+    if open {
+      scan()
+      if dirty || events == nil || directory != watched { refresh() }
+    }
+  }
+  private func changed() {
+    dirty = true
+    if visible && !searching { refresh() }
+  }
+  private func watch(_ folder: URL) {
+    if folder == watched && events != nil { return }
+    stopWatching()
+    watched = folder
+    files = []
+    var context = FSEventStreamContext(
+      version: 0, info: Unmanaged.passUnretained(self).toOpaque(), retain: nil, release: nil,
+      copyDescription: nil)
+    let flags = FSEventStreamCreateFlags(kFSEventStreamCreateFlagWatchRoot)
+    guard
+      let stream = FSEventStreamCreate(
+        nil,
+        { _, info, _, _, _, _ in
+          guard let info else { return }
+          Unmanaged<Model>.fromOpaque(info).takeUnretainedValue().changed()
+        }, &context, [folder.path] as CFArray, FSEventStreamEventId(kFSEventStreamEventIdSinceNow),
+        1.0, flags)
+    else { return }
+    events = stream
+    FSEventStreamSetDispatchQueue(stream, .main)
+    if !FSEventStreamStart(stream) { stopWatching() }
+  }
+  private func stopWatching() {
+    if let events {
+      FSEventStreamStop(events)
+      FSEventStreamInvalidate(events)
+      FSEventStreamRelease(events)
+      self.events = nil
+    }
+  }
+  deinit {
+    stopWatching()
+    search?.cancel()
+  }
   func refresh() {
     hasScrcpy = Tools.find("scrcpy") != nil
     scan()
-    revision += 1
-    let token = revision
     let folder = directory
+    watch(folder)
+    dirty = false
+    searching = true
     let count = defaults.integer(forKey: "count")
-    DispatchQueue.global().async {
-      let result = Result { try APK.recent(folder, count) }
-      DispatchQueue.main.async {
-        guard token == self.revision else { return }
+    let recursive = defaults.object(forKey: "recursive") as? Bool ?? true
+    search?.cancel()
+    search = Task.detached(priority: .utility) { [weak self] in
+      let result = Result { try APK.recent(folder, count, recursive: recursive) }
+      await MainActor.run { [weak self] in
+        guard let self, !Task.isCancelled else { return }
+        self.searching = false
         switch result {
         case .success(let items):
           self.files = items
           self.fileError = ""
-        case .failure(let err):
+        case .failure(let error):
           self.files = []
-          self.fileError = "无法读取目录，请在设置中重新选择。" + err.localizedDescription
+          self.fileError = "无法读取目录，请在设置中重新选择。" + error.localizedDescription
+          self.stopWatching()
         }
+        if self.dirty && self.visible { self.refresh() }
       }
     }
   }

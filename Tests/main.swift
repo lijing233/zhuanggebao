@@ -21,6 +21,8 @@ func waitFor(_ done: () -> Bool) {
   precondition(done())
 }
 let m = Model()
+m.defaults.set(dir.appendingPathComponent("Downloads").path, forKey: "folder")
+m.defaults.set(5, forKey: "count")
 m.defaults.set(true, forKey: "launch")
 func mode(_ value: String) {
   try! value.write(to: dir.appendingPathComponent("mode"), atomically: true, encoding: .utf8)
@@ -63,3 +65,22 @@ precondition(!m.busy && m.failed && m.pending == nil)
 m.open([fake])
 precondition(!m.busy && m.failed && m.pending == nil)
 print("OK: scrcpy detection, missing scrcpy, invalid drops")
+let downloads = m.directory
+for folder in ["chrome/inside", "hidden.app/inside", ".hidden", "other"] {
+  let parent = downloads.appendingPathComponent(folder)
+  try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
+  try Data([1]).write(to: parent.appendingPathComponent("example.apk"))
+}
+try FileManager.default.createSymbolicLink(
+  at: downloads.appendingPathComponent("link"), withDestinationURL: dir)
+let flat = try APK.recent(downloads, 5, recursive: false)
+let nested = try APK.recent(downloads, 5)
+precondition(flat.isEmpty && nested.count == 2)
+m.panelVisibility(true)
+m.refresh()
+waitFor { !m.searching && m.files.count == 2 }
+m.defaults.set(false, forKey: "recursive")
+m.refresh()
+waitFor { !m.searching && m.files.isEmpty }
+print(
+  "OK: nested folders, duplicate filenames, skipped packages, links and hidden files, flat mode")
