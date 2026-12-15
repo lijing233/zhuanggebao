@@ -6,40 +6,40 @@
 <title>装个包 · 在 Mac 上安装 Android APK</title>
 <meta name="description" content="把 APK 拖到 Mac 菜单栏，安装到 Android 测试机。支持最近下载、自动启动应用和一键投屏。">
 <link rel="icon" href="assets/icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <nav><a class="brand" href="./"><img src="assets/icon.png" width="46" height="46" alt="">装个包</a>
-<a href="#guide">安装指南</a><a href="https://github.com/lijing233/zhuanggebao">GitHub ↗</a></nav>
+<a href="https://github.com/lijing233/zhuanggebao">GitHub ↗</a></nav>
 <main>
 <section class="hero">
 <div>
-<h1>把 APK 拖到菜单栏<br><em>装进测试机</em></h1>
-<p>在 Mac 上选中刚下载的 APK，点一下就能安装到 Android 手机。再点「开启手机投屏」，直接在电脑上操作手机。</p>
+<h1>拖入 APK，<br>装到 Android 手机</h1>
+<p>把 APK 拖到 Mac 菜单栏的小包裹图标，或拖进展开的面板，松手就能安装。</p>
+<ul>
+<li>从最近下载中点选安装，子文件夹也能找到</li>
+<li>安装后自动启动应用，一键投屏到 Mac</li>
+</ul>
 <a class="download" href="https://github.com/lijing233/zhuanggebao/releases/latest/download/ZhuangGeBao-universal.dmg"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>下载 macOS 通用版</a>
 <div class="meta">macOS 14 及以上 · Apple 芯片与 Intel</div>
-<a class="more" href="https://github.com/lijing233/zhuanggebao/releases/latest">版本说明与 SHA-256 校验值 ↗</a>
+<details>
+<summary>首次使用</summary>
+打开 DMG，将「装个包」拖入「应用程序」。手机开启 USB 调试，连接 Mac 并授权。已内置 ADB 和 scrcpy。
+<br>当前版本未经 Apple 公证。请先<a href="https://github.com/lijing233/zhuanggebao/releases/latest">核对校验值</a>，确认可信后参考 <a href="https://support.apple.com/zh-cn/102445">Apple 打开说明</a>。
+</details>
 </div>
-<figure><img src="assets/panel.png" alt="装个包菜单栏面板，显示连接的 Pixel 8、投屏按钮和三个可安装的 APK"></figure>
+<figure aria-label="应用界面预览">
+<input type="radio" name="view" id="drop" checked>
+<input type="radio" name="view" id="panel">
+<div class="screen">
+<img class="normal" src="assets/panel.png" width="366" height="455" alt="从最近下载中选择安装包，或点开启手机投屏">
+<div class="drag">
+<img src="assets/drop.png" width="366" height="455" alt="APK 拖入面板后显示橙色虚线框和松开安装提示">
+<span aria-hidden="true"><svg width="19" height="23" viewBox="0 0 19 23"><path d="M2 2v17l4-4 3 7 4-2-3-7h7Z" fill="#171717" stroke="white" stroke-width="1.5"/></svg>Weather-debug.apk</span>
+</div>
+</div>
+<div class="switch"><label for="drop">拖入安装</label><label for="panel">菜单栏面板</label></div>
+</figure>
 </section>
-<section class="options">
-<figure><img loading="lazy" src="assets/settings.png" alt="偏好设置中的自动启动、安装后投屏、下载目录和 APK 文件关联选项"></figure>
-<div><h2>装好就启动，<br>也可以自动投屏</h2>
-<p>经常反复测试同一个应用？打开「安装后自动启动应用」，新版本装好就能用。需要在 Mac 上看效果时，再打开自动投屏。</p>
-<h3>子文件夹里的 APK 也能找到</h3>
-<p>默认搜索“下载”及其所有子文件夹，按时间显示最新的 5 个 APK。悬停查看完整路径。只想查看当前目录时，关闭「包含子文件夹」。</p>
-<h3>在 Finder 里双击安装</h3>
-<p>点「设为 .apk 默认打开方式」即可启用。只连接了一台已授权设备时，双击 APK 就会开始安装。</p>
-<small>截图来自应用原生界面，设备和文件使用示例数据。</small></div>
-</section>
-<section id="guide"><h2>第一次使用</h2>
-<p>通用版已内置 ADB 和 scrcpy，无需另装 Android SDK 或 Homebrew。</p>
-<ol>
-<li><b>安装到 Mac</b>打开 DMG，把「装个包」拖入「应用程序」，再从那里打开。菜单栏会出现小包裹图标。</li>
-<li><b>连接 Android 手机</b>在开发者选项中开启 USB 调试，用数据线连接 Mac，在手机上核对并允许调试。</li>
-<li><b>选择一个 APK</b>把文件拖到菜单栏的小包裹上，或在最近下载中点「安装」。连接多台设备时，先选择目标手机。</li>
-</ol>
-<details open><summary>macOS 提示无法验证开发者？</summary>当前版本未经 Apple 公证。请先核对来源和文件校验值，确认可信后按 <a href="https://support.apple.com/zh-cn/102445">Apple 的首次打开说明</a> 操作。</details>
-</section></main>
-<footer>装个包 <a href="https://github.com/lijing233/zhuanggebao/issues">反馈问题 ↗</a></footer>
+</main>
 </body></html>
