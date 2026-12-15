@@ -6,20 +6,14 @@
 <title>装个包 · 在 Mac 上安装 Android APK</title>
 <meta name="description" content="把 APK 拖到 Mac 菜单栏，安装到 Android 测试机。支持最近下载、自动启动应用和一键投屏。">
 <link rel="icon" href="assets/icon.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <nav><a class="brand" href="./"><img src="assets/icon.png" width="46" height="46" alt="">装个包</a>
 <a href="https://github.com/lijing233/zhuanggebao">GitHub ↗</a></nav>
 <main>
-<section class="hero">
-<div>
-<h1>拖入 APK，<br>装到 Android 手机</h1>
-<p>把 APK 拖到 Mac 菜单栏的小包裹图标，或拖进展开的面板，松手就能安装。</p>
-<ul>
-<li>从最近下载中点选安装，子文件夹也能找到</li>
-<li>安装后自动启动应用，一键投屏到 Mac</li>
-</ul>
+<header class="intro">
+<h1>在 Mac 上安装 Android APK</h1>
 <a class="download" href="https://github.com/lijing233/zhuanggebao/releases/latest/download/ZhuangGeBao-universal.dmg"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>下载 macOS 通用版</a>
 <div class="meta">macOS 14 及以上 · Apple 芯片与 Intel</div>
 <details>
@@ -27,19 +21,24 @@
 打开 DMG，将「装个包」拖入「应用程序」。手机开启 USB 调试，连接 Mac 并授权。已内置 ADB 和 scrcpy。
 <br>当前版本未经 Apple 公证。请先<a href="https://github.com/lijing233/zhuanggebao/releases/latest">核对校验值</a>，确认可信后参考 <a href="https://support.apple.com/zh-cn/102445">Apple 打开说明</a>。
 </details>
-</div>
-<figure aria-label="应用界面预览">
-<input type="radio" name="view" id="drop" checked>
-<input type="radio" name="view" id="panel">
-<div class="screen">
-<img class="normal" src="assets/panel.png" width="366" height="455" alt="从最近下载中选择安装包，或点开启手机投屏">
-<div class="drag">
+</header>
+<section class="feature">
+<div><h2>最近下载，直接安装</h2>
+<p>打开菜单栏里的小包裹，在最近下载列表中点「安装」。下载目录的子文件夹也能找到。</p></div>
+<figure><img src="assets/panel.png" width="366" height="455" alt="菜单栏面板中的最近下载 APK 列表和安装按钮"></figure>
+</section>
+<section class="feature">
+<div><h2>拖入 APK，松手安装</h2>
+<p>把 APK 拖到菜单栏的小包裹图标，或拖进展开的面板。连接一台已授权的手机时，松手即可安装。</p></div>
+<figure><div class="drag">
 <img src="assets/drop.png" width="366" height="455" alt="APK 拖入面板后显示橙色虚线框和松开安装提示">
 <span aria-hidden="true"><svg width="19" height="23" viewBox="0 0 19 23"><path d="M2 2v17l4-4 3 7 4-2-3-7h7Z" fill="#171717" stroke="white" stroke-width="1.5"/></svg>Weather-debug.apk</span>
-</div>
-</div>
-<div class="switch"><label for="drop">拖入安装</label><label for="panel">菜单栏面板</label></div>
-</figure>
+</div></figure>
+</section>
+<section class="feature">
+<div><h2>一键投屏到 Mac</h2>
+<p>手机连接并授权后，点「开启手机投屏」，就能在 Mac 上查看和操作手机。通用版内置 scrcpy。</p></div>
+<figure class="mirror"><img src="assets/mirror.png" alt="已连接 Pixel 8 的设备卡片和开启手机投屏按钮"></figure>
 </section>
 </main>
 </body></html>
