@@ -24,8 +24,8 @@ bundle(){
 <key>CFBundleIdentifier</key><string>local.shareit.APKQuick$2</string>
 <key>CFBundleName</key><string>$(basename "$1" .app)</string>
 <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
-<key>CFBundleVersion</key><string>5</string>
-<key>CFBundleShortVersionString</key><string>1.4</string>
+<key>CFBundleVersion</key><string>6</string>
+<key>CFBundleShortVersionString</key><string>1.5</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSUIElement</key><true/>

@@ -39,7 +39,8 @@ precondition(!m.failed && m.message.contains("启动"))
 let log = try String(contentsOf: dir.appendingPathComponent("log"), encoding: .utf8)
 precondition(
   log.contains("5 -s dev install -r " + url.path)
-    && log.contains("android.intent.category.LAUNCHER -p com.example.game"))
+    && log.contains("resolve-activity --brief")
+    && log.contains("-n 'com.example.game/.LauncherActivity'"))
 mode("fail")
 m.install(list[0])
 waitFor { !m.busy }

@@ -261,12 +261,22 @@ final class Model: ObservableObject {
           finish("安装成功，无法读取包名，请手动启动。", false)
           return
         }
-        let start = Tools.adb(
-          prefix + [
-            "shell", "am", "start", "-a", "android.intent.action.MAIN", "-c",
-            "android.intent.category.LAUNCHER", "-p", pkg,
-          ])
-        if !start.ok || start.text.contains("Error") || start.text.contains("Exception") {
+        let launcher = [
+          "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER",
+        ]
+        let resolved = Tools.adb(prefix + ["shell", "cmd", "package", "resolve-activity", "--brief"]
+          + launcher + ["-p", pkg])
+        let component = resolved.text.components(separatedBy: .newlines).last?.trimmingCharacters(in: .whitespaces)
+        guard resolved.ok, let component, component.hasPrefix(pkg + "/"),
+          component.range(of: #"^[A-Za-z0-9_.]+/\.?[A-Za-z_][A-Za-z0-9_.$]*$"#, options: .regularExpression) != nil
+        else {
+          finish("安装成功，未找到可启动的页面，请在手机上打开。", false)
+          return
+        }
+        // Quote the component for Android's shell, including any '$' in a class name.
+        let start = Tools.adb(prefix + ["shell", "am", "start", "-W"] + launcher
+          + ["-n", "'" + component + "'"])
+        guard start.ok, start.text.components(separatedBy: .newlines).contains("Status: ok") else {
           finish("安装成功，无法自动启动，请在手机上打开。", false)
           return
         }

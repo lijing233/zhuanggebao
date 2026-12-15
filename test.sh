@@ -10,6 +10,8 @@ if [ "$1" = devices ]; then
  echo "dev device model:Test"
  if [ "$mode" = multi ]; then echo "other device model:Test2"; fi
 elif [ "$mode" = fail ]; then echo "Failure [INSTALL_FAILED_INSUFFICIENT_STORAGE]"; exit 1
+elif [[ "$*" == *resolve-activity* ]]; then echo com.example.game/.LauncherActivity
+elif [[ "$*" == *"am start"* ]]; then echo "Status: ok"
 else echo Success; fi
 MOCK
 echo '#!/bin/bash
