@@ -1,0 +1,40 @@
+*{box-sizing:border-box}
+body{margin:0;background:#fffcf7;color:#28211d;font:16px/1.75 system-ui,"PingFang SC",sans-serif}
+main,nav,footer{width:min(1100px,90%);margin:auto}
+nav,footer,.brand,.download{display:flex;align-items:center}
+nav,footer{gap:28px;padding:20px 0;font-size:15px}
+a{color:inherit;text-underline-offset:4px}
+nav a,.download{text-decoration:none}
+a:hover{color:#bb420a}
+.brand{margin-right:auto;font-weight:750;font-size:21px;gap:8px}
+section{border-top:1px solid #eadfd5;padding:72px 0}
+.hero,.options{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:7%}
+h1,h2,h3{line-height:1.22;letter-spacing:-.04em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,62px)}
+em{color:#cc480a;font-style:normal}
+h2{font-size:clamp(30px,4vw,45px)}
+p,li,details{color:#63584e}
+.hero p{font-size:19px;max-width:26em;margin:24px 0 32px}
+.download{width:fit-content;gap:12px;background:#b33a05;color:white;border-radius:15px;font-weight:650;font-size:18px;padding:14px 26px;box-shadow:0 6px 14px #af36051a}
+.download:hover{background:#923207;color:white}
+.meta,small,.more{font-size:14px;color:#75665d}
+.meta{margin:16px 0 5px}
+figure{margin:0;padding:46px 8%;background:radial-gradient(ellipse at top left,#fff1c8,transparent 70%),linear-gradient(135deg,#ffcf89,#ff8146);border-radius:36px}
+figure img{display:block;width:min(100%,346px);margin:auto;border-radius:18px;box-shadow:0 20px 45px #68240838,0 2px 6px #6023021f}
+.options figure{background:#f1e9de}
+.options h3{margin-top:28px}
+.options p{margin-top:10px}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:32px 0}
+li{border-top:2px solid #fc924e;padding-top:16px}
+b{display:block;color:#28211d;font-size:19px;margin-bottom:8px}
+details{padding:18px 24px;background:#f5efe6;border-radius:16px}
+summary{cursor:pointer;font-weight:bold;color:#49392c}
+details[open] summary{margin-bottom:8px}
+footer{border-top:1px solid #eadfd5;justify-content:space-between}
+@media(max-width:760px){
+nav{gap:14px;font-size:14px}.brand{font-size:18px;gap:3px}
+.hero,.options,ol{grid-template-columns:1fr;gap:32px}
+section{padding:42px 0}.options figure{order:2}
+figure{padding:26px 6%;border-radius:24px}
+h1{font-size:clamp(30px,9.7vw,52px)}.hero p{font-size:17px}
+}
